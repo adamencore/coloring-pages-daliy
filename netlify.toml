@@ -1,0 +1,17 @@
+# Static site, no build step needed.
+# Netlify will serve files directly from the repo root.
+
+[build]
+  publish = "."
+
+# Cache the piece JSONs aggressively — they don't change often
+[[headers]]
+  for = "/pieces/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Don't cache index.html so updates show up
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
